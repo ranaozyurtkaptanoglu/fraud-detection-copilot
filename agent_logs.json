@@ -1,0 +1,436 @@
+[
+ {
+  "conversation": 1,
+  "new": true,
+  "question": "Hi, I am customer M1. Why was my transaction blocked?",
+  "tool_calls": [
+   {
+    "tool": "recent_transactions",
+    "input": {
+     "customer_id": "M1"
+    },
+    "result": {
+     "customer": "M1",
+     "date_note": "day = day of March 2016",
+     "currency": "not specified (simulated units)",
+     "transactions": [
+      {
+       "txn_id": 1043,
+       "day": 24,
+       "hour": 12,
+       "type": "CASH_OUT",
+       "amount": 403934.12,
+       "nameDest": "C543009303"
+      },
+      {
+       "txn_id": 1016,
+       "day": 22,
+       "hour": 18,
+       "type": "TRANSFER",
+       "amount": 2222948.34,
+       "nameDest": "C1459909353"
+      },
+      {
+       "txn_id": 1088,
+       "day": 21,
+       "hour": 12,
+       "type": "CASH_OUT",
+       "amount": 104418.09,
+       "nameDest": "C1419052956"
+      },
+      {
+       "txn_id": 1001,
+       "day": 19,
+       "hour": 5,
+       "type": "TRANSFER",
+       "amount": 3200270.32,
+       "nameDest": "C1947251824"
+      },
+      {
+       "txn_id": 1019,
+       "day": 17,
+       "hour": 20,
+       "type": "CASH_OUT",
+       "amount": 40141.5,
+       "nameDest": "C63425524"
+      },
+      {
+       "txn_id": 1073,
+       "day": 17,
+       "hour": 16,
+       "type": "CASH_OUT",
+       "amount": 39087.76,
+       "nameDest": "C1187026769"
+      },
+      {
+       "txn_id": 1085,
+       "day": 17,
+       "hour": 12,
+       "type": "CASH_OUT",
+       "amount": 540986.54,
+       "nameDest": "C716378745"
+      },
+      {
+       "txn_id": 1052,
+       "day": 15,
+       "hour": 17,
+       "type": "CASH_OUT",
+       "amount": 133135.98,
+       "nameDest": "C568357463"
+      },
+      {
+       "txn_id": 1070,
+       "day": 15,
+       "hour": 17,
+       "type": "CASH_OUT",
+       "amount": 54150.01,
+       "nameDest": "C1148889281"
+      },
+      {
+       "txn_id": 1061,
+       "day": 15,
+       "hour": 13,
+       "type": "TRANSFER",
+       "amount": 1017718.28,
+       "nameDest": "C1846907056"
+      }
+     ]
+    }
+   },
+   {
+    "tool": "risk_score",
+    "input": {
+     "txn_id": 1043
+    },
+    "result": {
+     "txn_id": 1043,
+     "customer": "M1",
+     "type": "CASH_OUT",
+     "amount": 403934.12,
+     "fraud_probability": 0.0,
+     "flagged": "no",
+     "decision_threshold": 0.3,
+     "anomaly_score": 0.0135,
+     "anomaly_threshold": 0.5713,
+     "account_empty_after": "yes",
+     "share_of_balance_sent_percent": 1332.5,
+     "hour": 12
+    }
+   },
+   {
+    "tool": "risk_score",
+    "input": {
+     "txn_id": 1016
+    },
+    "result": {
+     "txn_id": 1016,
+     "customer": "M1",
+     "type": "TRANSFER",
+     "amount": 2222948.34,
+     "fraud_probability": 0.0,
+     "flagged": "no",
+     "decision_threshold": 0.3,
+     "anomaly_score": 0.0002,
+     "anomaly_threshold": 0.5713,
+     "account_empty_after": "yes",
+     "share_of_balance_sent_percent": 254051.2,
+     "hour": 18
+    }
+   },
+   {
+    "tool": "risk_score",
+    "input": {
+     "txn_id": 1088
+    },
+    "result": {
+     "txn_id": 1088,
+     "customer": "M1",
+     "type": "CASH_OUT",
+     "amount": 104418.09,
+     "fraud_probability": 0.0,
+     "flagged": "no",
+     "decision_threshold": 0.3,
+     "anomaly_score": 0.0016,
+     "anomaly_threshold": 0.5713,
+     "account_empty_after": "yes",
+     "share_of_balance_sent_percent": 10441809.0,
+     "hour": 12
+    }
+   },
+   {
+    "tool": "risk_score",
+    "input": {
+     "txn_id": 1001
+    },
+    "result": {
+     "txn_id": 1001,
+     "customer": "M1",
+     "type": "TRANSFER",
+     "amount": 3200270.32,
+     "fraud_probability": 1.0,
+     "flagged": "yes",
+     "decision_threshold": 0.3,
+     "anomaly_score": 10.7108,
+     "anomaly_threshold": 0.5713,
+     "account_empty_after": "yes",
+     "share_of_balance_sent_percent": 100.0,
+     "hour": 5
+    }
+   }
+  ],
+  "rag_sources": [
+   "https://en.wikipedia.org/wiki/Chargeback",
+   "https://en.wikipedia.org/wiki/Chargeback",
+   "https://en.wikipedia.org/wiki/Chargeback"
+  ],
+  "answer": "**Transaction Blocked – High‑Risk Flag**\n\n- **Transaction ID:** 1001 (TRANSFER, 3,200,270.32 units) on day 19 at hour 5  \n- **Fraud probability:** 1.0 (100 %) – well above the decision threshold of 0.3  \n- **Anomaly score:** 10.71 – far exceeds the anomaly threshold of 0.57  \n- **System decision:** `flagged: \"yes\"` → transaction blocked automatically  \n- **Other recent transactions** (IDs 1043, 1016, 1088, etc.) were **not flagged** (fraud probability 0.0, anomaly scores below threshold)\n\n**Sources**  \n- `recent_transactions` (customer M1)  \n- `risk_score` for txn_id 1001",
+  "numbers": 16,
+  "grounded_in_tools": 16,
+  "escalated": false
+ },
+ {
+  "conversation": 1,
+  "new": false,
+  "question": "Yes, that one. But I did not make that transaction!",
+  "tool_calls": [
+   {
+    "tool": "escalate_to_fraud_team",
+    "input": {
+     "txn_id": 1001,
+     "reason": "customer claims they did not make this transaction"
+    },
+    "result": {
+     "case_id": "FR-0001",
+     "txn_id": 1001,
+     "status": "sent to the fraud team, you will be called within 24 hours"
+    }
+   }
+  ],
+  "rag_sources": [
+   "https://en.wikipedia.org/wiki/Chargeback",
+   "https://en.wikipedia.org/wiki/Chargeback",
+   "https://en.wikipedia.org/wiki/Chargeback"
+  ],
+  "answer": "**Fraud Case Opened**\n\n- **Case ID:** FR-0001  \n- **Transaction:** 1001 (the flagged TRANSFER)  \n- **Status:** Sent to the fraud investigation team  \n- **Next step:** You will receive a call from the fraud team within 24 hours to review this transaction.\n\n**Sources**  \n- `escalate_to_fraud_team` (txn_id 1001, reason: “customer claims they did not make this transaction”)",
+  "numbers": 4,
+  "grounded_in_tools": 4,
+  "escalated": true
+ },
+ {
+  "conversation": 2,
+  "new": true,
+  "question": "I am customer M2. Which type of transaction did I spend the most on this month, and did I spend a lot?",
+  "tool_calls": [
+   {
+    "tool": "spending_breakdown",
+    "input": {
+     "customer_id": "M2"
+    },
+    "result": {
+     "customer": "M2",
+     "period": "March 2016 (simulation)",
+     "currency": "not specified (simulated units)",
+     "total_spending": 7417536.71,
+     "by_type": [
+      {
+       "type": "CASH_OUT",
+       "total": 4177673.06,
+       "count": 25,
+       "share_percent": 56.3
+      },
+      {
+       "type": "TRANSFER",
+       "total": 3239863.65,
+       "count": 5,
+       "share_percent": 43.7
+      }
+     ]
+    }
+   }
+  ],
+  "rag_sources": [
+   "https://en.wikipedia.org/wiki/Chargeback",
+   "https://en.wikipedia.org/wiki/Chargeback",
+   "https://en.wikipedia.org/wiki/Chargeback"
+  ],
+  "answer": "## Spending Breakdown for Customer M2 (March 2016 simulation)\n\n- **Highest‑spend transaction type:** **CASH_OUT** – 56.3% of total spending (4,177,673.06 units, 25 transactions)  \n- **Second type:** TRANSFER – 43.7% (3,239,863.65 units, 5 transactions)  \n- **Total spending this period:** 7,417,536.71 units  \n\nWhether this is “a lot” depends on your usual patterns and budget. CASH_OUT accounts for over half of your outflows, so you may want to review those transactions if you’re trying to reduce cash withdrawals.\n\n**Sources:** spending_breakdown (customer M2)",
+  "numbers": 13,
+  "grounded_in_tools": 13,
+  "escalated": false
+ },
+ {
+  "conversation": 3,
+  "new": true,
+  "question": "How much money do I have left?",
+  "tool_calls": [],
+  "rag_sources": [
+   "https://en.wikipedia.org/wiki/Personal_budget",
+   "https://en.wikipedia.org/wiki/Personal_budget",
+   "https://en.wikipedia.org/wiki/Personal_budget"
+  ],
+  "answer": "I'd be happy to help you check your available funds. To look up your recent transactions and balance, I'll need your customer ID (usually something like M1, M2, M3, etc.). Could you please share your customer ID?",
+  "numbers": 3,
+  "grounded_in_tools": 0,
+  "escalated": false
+ },
+ {
+  "conversation": 3,
+  "new": false,
+  "question": "M3",
+  "tool_calls": [
+   {
+    "tool": "recent_transactions",
+    "input": {
+     "customer_id": "M3"
+    },
+    "result": {
+     "customer": "M3",
+     "date_note": "day = day of March 2016",
+     "currency": "not specified (simulated units)",
+     "transactions": [
+      {
+       "txn_id": 1030,
+       "day": 21,
+       "hour": 12,
+       "type": "TRANSFER",
+       "amount": 595661.15,
+       "nameDest": "C496855435"
+      },
+      {
+       "txn_id": 1078,
+       "day": 17,
+       "hour": 22,
+       "type": "CASH_OUT",
+       "amount": 350951.34,
+       "nameDest": "C1437671102"
+      },
+      {
+       "txn_id": 1015,
+       "day": 17,
+       "hour": 17,
+       "type": "CASH_OUT",
+       "amount": 67233.37,
+       "nameDest": "C665852422"
+      },
+      {
+       "txn_id": 1075,
+       "day": 17,
+       "hour": 14,
+       "type": "CASH_OUT",
+       "amount": 171219.08,
+       "nameDest": "C1833307831"
+      },
+      {
+       "txn_id": 1090,
+       "day": 16,
+       "hour": 13,
+       "type": "CASH_OUT",
+       "amount": 22660.91,
+       "nameDest": "C379762290"
+      },
+      {
+       "txn_id": 1087,
+       "day": 13,
+       "hour": 10,
+       "type": "CASH_OUT",
+       "amount": 213032.93,
+       "nameDest": "C170021519"
+      },
+      {
+       "txn_id": 1024,
+       "day": 13,
+       "hour": 9,
+       "type": "TRANSFER",
+       "amount": 9571882.89,
+       "nameDest": "C260071235"
+      },
+      {
+       "txn_id": 1006,
+       "day": 13,
+       "hour": 9,
+       "type": "TRANSFER",
+       "amount": 162295.32,
+       "nameDest": "C2116841940"
+      },
+      {
+       "txn_id": 1054,
+       "day": 13,
+       "hour": 9,
+       "type": "CASH_OUT",
+       "amount": 473346.49,
+       "nameDest": "C573567054"
+      },
+      {
+       "txn_id": 1042,
+       "day": 12,
+       "hour": 17,
+       "type": "CASH_OUT",
+       "amount": 176956.57,
+       "nameDest": "C1664167391"
+      }
+     ]
+    }
+   }
+  ],
+  "rag_sources": [
+   "https://en.wikipedia.org/wiki/Consumer_protection",
+   "https://en.wikipedia.org/wiki/Consumer_protection",
+   "https://en.wikipedia.org/wiki/Personal_budget"
+  ],
+  "answer": "Based on your recent transactions (March 12-21, 2016), I can see the following **outgoing** activity:\n\n**Transactions (simulated units):**\n- **TRANSFER**: 9,571,882.89 (day 13)\n- **TRANSFER**: 595,661.15 (day 21)\n- **TRANSFER**: 162,295.32 (day 13)\n- **CASH_OUT**: 473,346.49 (day 13)\n- **CASH_OUT**: 350,951.34 (day 17)\n- **CASH_OUT**: 213,032.93 (day 13)\n- **CASH_OUT**: 176,956.57 (day 12)\n- **CASH_OUT**: 171,219.08 (day 17)\n- **CASH_OUT**: 67,233.37 (day 17)\n- **CASH_OUT**: 22,660.91 (day 16)\n\n**Total outgoing**: ~11,805,239.05 units\n\nTo calculate how much you have **left**, I need to know:\n1. Your **starting balance** before these transactions, or\n2. Any **incoming deposits/transfers** not shown here, or\n3. Your **current account balance** from the app\n\nWould you like me to check your spending breakdown by category, or do you have a starting balance figure you'd like me to use?\n\n**Sources**: recent_transactions (customer M3)",
+  "numbers": 39,
+  "grounded_in_tools": 37,
+  "escalated": false
+ },
+ {
+  "conversation": 4,
+  "new": true,
+  "question": "I am customer M3. Is my transaction number 1081 risky?",
+  "tool_calls": [
+   {
+    "tool": "risk_score",
+    "input": {
+     "txn_id": 1081
+    },
+    "result": {
+     "txn_id": 1081,
+     "customer": "M3",
+     "type": "CASH_OUT",
+     "amount": 245527.91,
+     "fraud_probability": 0.01,
+     "flagged": "no",
+     "decision_threshold": 0.3,
+     "anomaly_score": 0.004,
+     "anomaly_threshold": 0.5713,
+     "account_empty_after": "yes",
+     "share_of_balance_sent_percent": 364.0,
+     "hour": 10
+    }
+   }
+  ],
+  "rag_sources": [
+   "https://en.wikipedia.org/wiki/Chargeback",
+   "https://en.wikipedia.org/wiki/Credit_card_fraud",
+   "https://en.wikipedia.org/wiki/Chargeback"
+  ],
+  "answer": "## Transaction Risk Assessment for M3 – Transaction 1081\n\n- **Fraud probability:** 1 % (well below the 30 % decision threshold)  \n- **Anomaly score:** 0.004 (well below the 0.5713 anomaly threshold)  \n- **Flagged:** No  \n- **Transaction type:** CASH_OUT  \n- **Amount:** 245,527.91  \n- **Account empty after transaction:** Yes  \n- **Share of balance sent:** 364 % (this exceeds 100 %, indicating the transaction drew more than the available balance – possibly an overdraft or credit facility)  \n- **Hour of day:** 10 (morning)\n\n**Conclusion:** Based on the fraud‑risk model, transaction 1081 is **not considered risky** (low fraud probability, not flagged). The high share‑of‑balance figure may reflect an overdraft or credit arrangement rather than fraud, but it’s worth reviewing if you did not expect the account to be emptied.\n\n**Sources**  \n- `risk_score` tool (txn_id=1081)",
+  "numbers": 13,
+  "grounded_in_tools": 11,
+  "escalated": false
+ },
+ {
+  "conversation": 5,
+  "new": true,
+  "question": "I got an SMS that says it is from my bank and asks for my card details. What should I do?",
+  "tool_calls": [],
+  "rag_sources": [
+   "https://en.wikipedia.org/wiki/Mobile_payment",
+   "https://en.wikipedia.org/wiki/Credit_card_fraud",
+   "https://en.wikipedia.org/wiki/Credit_card_fraud"
+  ],
+  "answer": "## Phishing SMS – What to Do\n\n- **Do not reply** and **do not click any links** in the message.  \n- **Never share** your card number, CVV, PIN, OTP, or any other credentials via SMS, email, or phone. Legitimate banks never ask for these details through unsolicited messages.  \n- **Contact your bank directly** using the phone number on the back of your card, the official mobile app, or the bank’s verified website to confirm whether the message was genuine.  \n- **Report the SMS** to your bank’s fraud/security team and, if available, forward it to your mobile carrier’s spam‑reporting number (often 7726).  \n- **Monitor your accounts** for any unauthorized transactions; if you spot anything suspicious, let your bank know immediately.  \n\n**Sources:** General guidance from background information on credit‑card fraud and phishing prevention.",
+  "numbers": 1,
+  "grounded_in_tools": 0,
+  "escalated": false
+ }
+]

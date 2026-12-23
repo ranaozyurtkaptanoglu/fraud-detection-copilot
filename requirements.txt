@@ -1,0 +1,14 @@
+pandas
+numpy
+matplotlib
+seaborn
+scipy
+scikit-learn
+imbalanced-learn
+tensorflow
+sqlalchemy
+psycopg2-binary
+wikipedia
+chromadb
+openai
+python-dotenv

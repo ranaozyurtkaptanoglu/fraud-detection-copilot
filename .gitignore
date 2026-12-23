@@ -1,0 +1,8 @@
+*.csv
+!DFF.csv
+!VIXCLS.csv
+.env
+finance_db/
+finans_db/
+.ipynb_checkpoints/
+_gecici/
